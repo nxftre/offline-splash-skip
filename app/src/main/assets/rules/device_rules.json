@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "template",
+  "source": "由 scripts/scan_device_apps.py 在本机 adb 扫描生成（只读，无网络）",
+  "note": "脱敏模板：不含任何设备上的应用包名。运行 python3 scripts/scan_device_apps.py 或在应用内点『同步本机应用』按钮即可写入本机规则。",
+  "rules": []
+}
