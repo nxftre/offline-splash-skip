@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">离线跳广告</string>
+    <string name="service_label">离线封面广告跳过服务</string>
+    <string name="service_desc">仅在本地分析屏幕上的跳过/关闭按钮，不联网、不上传任何数据。开启后一旦发现封面广告的跳过/关闭控件即刻点击，不等待读秒结束。</string>
+
+    <string name="header_subtitle">纯本地规则 · 零网络权限 · 零第三方 SDK</string>
+    <string name="offline_badge">离线运行</string>
+
+    <string name="section_status">运行状态</string>
+    <string name="service_on">无障碍服务：已开启</string>
+    <string name="service_off">无障碍服务：未开启（请手动授权）</string>
+    <string name="btn_open_settings">前往无障碍设置</string>
+    <string name="master_switch">总开关</string>
+    <string name="btn_demo">运行离线自检演示</string>
+    <string name="demo_hint">演示页模拟一个 8 秒封面广告：服务应在倒计时仍在走动时就立即点击跳过。</string>
+
+    <string name="section_settings">识别与防护设置</string>
+    <string name="opt_instant">发现即点（识别到跳过按钮立刻点击，不等待读秒结束）</string>
+    <string name="opt_generic">启用通用回退规则（未命中应用规则时使用）</string>
+    <string name="opt_strict">严格误触防护（要求按钮可点击且具备可点击祖先）</string>
+    <string name="opt_debug_log">记录调试日志</string>
+    <string name="label_countdown">倒计时阈值（仅在关闭「发现即点」时作为等待门槛）</string>
+    <string name="label_dwell">最短驻留时间（毫秒）</string>
+    <string name="label_interval">全局点击最小间隔（毫秒）</string>
+    <string name="btn_save_settings">保存设置</string>
+
+    <string name="section_rules">本地规则库</string>
+    <string name="rule_count">规则数量：%1$d（内置规则可被同 ID 用户规则覆盖）</string>
+    <string name="btn_add_rule">新增规则</string>
+    <string name="btn_sync_apps">同步本机应用（只读扫描并更新本地规则）</string>
+    <string name="toast_synced">已同步本机应用：%1$d 个</string>
+    <string name="btn_import_rules">导入 JSON</string>
+    <string name="btn_export_rules">导出 JSON</string>
+    <string name="btn_restore_rules">恢复内置</string>
+    <string name="btn_edit">编辑</string>
+    <string name="btn_delete">删除</string>
+    <string name="rule_disabled">[已停用]</string>
+    <string name="rule_generic_tag">[通用]</string>
+    <string name="no_rules">暂无规则</string>
+
+    <string name="section_logs">本地运行日志</string>
+    <string name="btn_clear_logs">清空日志</string>
+
+    <string name="dialog_add_title">新增跳过规则</string>
+    <string name="dialog_edit_title">编辑跳过规则</string>
+    <string name="field_id">规则 ID（唯一）</string>
+    <string name="field_name">规则名称</string>
+    <string name="field_packages">包名（英文逗号分隔，支持 * 通配符）</string>
+    <string name="field_activities">Activity 关键字（可选，逗号分隔）</string>
+    <string name="field_texts">按钮文本正则（逗号分隔）</string>
+    <string name="field_descs">内容描述正则（逗号分隔）</string>
+    <string name="field_ids">控件 ID 正则（逗号分隔）</string>
+    <string name="field_region">区域：ANY/TOP_RIGHT/TOP_LEFT/BOTTOM_RIGHT/BOTTOM_LEFT/CENTER</string>
+    <string name="field_priority">优先级</string>
+    <string name="field_dwell">最短驻留(ms)</string>
+    <string name="field_clicks">最大点击次数</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="delete_confirm">确定删除规则「%1$s」吗？</string>
+    <string name="restore_confirm">确定清空用户规则并恢复内置规则吗？</string>
+
+    <string name="toast_saved">已保存到本地</string>
+    <string name="toast_settings_saved">设置已保存</string>
+    <string name="toast_imported">规则已导入本地</string>
+    <string name="toast_exported">已导出到本地文件</string>
+    <string name="toast_restored">已恢复内置规则</string>
+    <string name="toast_invalid_json">JSON 格式或字段不合法</string>
+    <string name="toast_id_required">规则 ID 和包名不能为空</string>
+    <string name="toast_rule_disabled">规则已停用，未执行点击</string>
+
+    <string name="demo_ad_title">本地自检 · 模拟封面广告</string>
+    <string name="demo_ad_body">这是一个完全本地的模拟页面。右上角「跳过」按钮带有倒计时，服务应在倒计时仍在走动时就立即自动点击。</string>
+    <string name="demo_skip">跳过 8s</string>
+    <string name="demo_download">立即下载 (误触防护测试)</string>
+    <string name="demo_clicked_manual">已收到跳过点击</string>
+    <string name="demo_instant_status">发现即点验证中：服务应在倒计时未结束时点击跳过（剩余 %1$ds）</string>
+</resources>
