@@ -1,0 +1,1135 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-11",
+  "note": "纯本地特征库。正则均为 Java Pattern 语法，匹配时忽略大小写。包名与资源 ID 会随应用版本变化，可在应用内编辑覆盖；同 ID 的用户规则会完全替换内置规则。",
+  "globals": {
+    "blockTextPatterns": [
+      "支付",
+      "付款",
+      "充值",
+      "购买",
+      "立即下载",
+      "下载安装",
+      "安装到手机",
+      "领取",
+      "免费领",
+      "开通",
+      "续费",
+      "关注",
+      "收藏",
+      "分享给",
+      "打开APP",
+      "立即打开",
+      "升级",
+      "更新版本",
+      "允许",
+      "同意并继续",
+      "确认删除",
+      "删除应用",
+      "拨打电话",
+      "发送短信"
+    ],
+    "maxWidthRatio": 0.55,
+    "maxHeightRatio": 0.3,
+    "maxAreaRatio": 0.1,
+    "minIntervalMs": 700
+  },
+  "rules": [
+    {
+      "id": "aweme",
+      "name": "抖音",
+      "enabled": true,
+      "priority": 120,
+      "packages": [
+        "com.ss.android.ugc.aweme"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过(\\s*\\d+\\s*[sS秒])?\\s*$",
+            "^\\s*跳过广告\\s*$",
+            "跳过\\s*\\d+\\s*[sS秒]"
+          ],
+          "descPatterns": [],
+          "resourceIdPatterns": [],
+          "classPatterns": [
+            "android.widget.TextView",
+            "android.widget.Button"
+          ],
+          "regions": [
+            "TOP_RIGHT",
+            "BOTTOM_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        },
+        {
+          "id": "skip-desc",
+          "textPatterns": [],
+          "descPatterns": [
+            "跳过",
+            "skip",
+            "关闭广告"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "btn_skip",
+            "jump"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT",
+            "BOTTOM_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 92
+        }
+      ]
+    },
+    {
+      "id": "kuaishou",
+      "name": "快手",
+      "enabled": true,
+      "priority": 120,
+      "packages": [
+        "com.smile.gifmaker",
+        "com.kuaishou.nebula"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过(\\s*\\d+\\s*[sS秒])?\\s*$",
+            "\\d+\\s*[sS秒]\\s*后跳过",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "close_ad"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "weibo",
+      "name": "微博",
+      "enabled": true,
+      "priority": 115,
+      "packages": [
+        "com.sina.weibo"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过(\\s*\\d+\\s*[sS秒])?\\s*$",
+            "^\\s*跳过广告.*$",
+            "跳过\\s*\\d+\\s*[sS秒]",
+            "^\\s*关闭广告\\s*$",
+            "^\\s*[sS]kip\\s*(ad)?\\s*\\d*\\s*$"
+          ],
+          "descPatterns": [
+            "跳过",
+            "关闭广告",
+            "skip ad"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "close",
+            "jump"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT",
+            "BOTTOM_RIGHT",
+            "ANY"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        },
+        {
+          "id": "skip-countdown-only",
+          "textPatterns": [
+            "^\\s*\\d{1,2}\\s*[sS秒]\\s*$",
+            "^\\s*\\d{1,2}\\s*秒后跳过\\s*$"
+          ],
+          "descPatterns": [],
+          "resourceIdPatterns": [
+            "countdown",
+            "skip",
+            "time"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.3,
+          "maxHeightRatio": 0.18,
+          "score": 90
+        }
+      ]
+    },
+    {
+      "id": "tencent-video",
+      "name": "腾讯视频",
+      "enabled": true,
+      "priority": 115,
+      "packages": [
+        "com.tencent.qqlive"
+      ],
+      "activities": [],
+      "minDwellMs": 1600,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过广告\\s*$",
+            "^\\s*跳过\\s*\\d+\\s*[sS秒]\\s*$",
+            "\\d+\\s*秒后跳过"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "ad_skip",
+            "btn_skip"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT",
+            "BOTTOM_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "iqiyi",
+      "name": "爱奇艺",
+      "enabled": true,
+      "priority": 115,
+      "packages": [
+        "com.qiyi.video",
+        "com.iqiyi.hd"
+      ],
+      "activities": [],
+      "minDwellMs": 1600,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过广告\\s*$",
+            "跳过\\s*\\d+\\s*秒",
+            "^\\s*关闭广告\\s*$"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "ad_close"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "youku",
+      "name": "优酷",
+      "enabled": true,
+      "priority": 112,
+      "packages": [
+        "com.youku.phone"
+      ],
+      "activities": [],
+      "minDwellMs": 1600,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过\\s*\\d+\\s*[sS秒]\\s*$",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "close_ad"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT",
+            "BOTTOM_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "bilibili",
+      "name": "哔哩哔哩",
+      "enabled": true,
+      "priority": 112,
+      "packages": [
+        "tv.danmaku.bili",
+        "com.bilibili.app.in"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过\\s*\\d+\\s*[sS秒]\\s*$",
+            "^\\s*跳过广告\\s*$",
+            "^\\s*skip\\s*(ad)?\\s*\\d*\\s*$"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "btn_skip",
+            "countdown"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "mgtv",
+      "name": "芒果TV",
+      "enabled": true,
+      "priority": 110,
+      "packages": [
+        "com.hunantv.imgo.activity",
+        "com.mgtv.phone"
+      ],
+      "activities": [],
+      "minDwellMs": 1600,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "跳过广告",
+            "跳过\\s*\\d+\\s*秒",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "ad_skip"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "netease-cloudmusic",
+      "name": "网易云音乐",
+      "enabled": true,
+      "priority": 110,
+      "packages": [
+        "com.netease.cloudmusic"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过\\s*\\d+\\s*[sS秒]\\s*$",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip",
+            "关闭广告"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "ad_close"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT",
+            "BOTTOM_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "qqmusic",
+      "name": "QQ音乐",
+      "enabled": true,
+      "priority": 110,
+      "packages": [
+        "com.tencent.qqmusic"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过\\s*\\d+\\s*[sS秒]\\s*$",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "btn_skip"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "kugou",
+      "name": "酷狗音乐",
+      "enabled": true,
+      "priority": 108,
+      "packages": [
+        "com.kugou.android"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "跳过\\s*\\d+\\s*[sS秒]",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "close"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "toutiao",
+      "name": "今日头条",
+      "enabled": true,
+      "priority": 112,
+      "packages": [
+        "com.ss.android.article.news",
+        "com.ss.android.article.lite"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过(\\s*\\d+\\s*[sS秒])?\\s*$",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "btn_skip"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "tencent-news",
+      "name": "腾讯新闻",
+      "enabled": true,
+      "priority": 108,
+      "packages": [
+        "com.tencent.news"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过\\s*\\d+\\s*[sS秒]\\s*$",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "ad_close"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "netease-news",
+      "name": "网易新闻",
+      "enabled": true,
+      "priority": 108,
+      "packages": [
+        "com.netease.newsreader.activity"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "跳过\\s*\\d+\\s*[sS秒]",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "close_ad"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "baidu",
+      "name": "百度",
+      "enabled": true,
+      "priority": 106,
+      "packages": [
+        "com.baidu.searchbox",
+        "com.baidu.baidu"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过\\s*\\d+\\s*[sS秒]\\s*$",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "btn_skip"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "amap",
+      "name": "高德地图",
+      "enabled": true,
+      "priority": 106,
+      "packages": [
+        "com.autonavi.minimap"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "跳过\\s*\\d+\\s*[sS秒]",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "close"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "jd",
+      "name": "京东",
+      "enabled": true,
+      "priority": 106,
+      "packages": [
+        "com.jingdong.app.mall"
+      ],
+      "activities": [],
+      "minDwellMs": 1800,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过\\s*\\d+\\s*[sS秒]\\s*$",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "btn_skip",
+            "close_ad"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "taobao",
+      "name": "淘宝",
+      "enabled": true,
+      "priority": 106,
+      "packages": [
+        "com.taobao.taobao"
+      ],
+      "activities": [],
+      "minDwellMs": 1800,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过\\s*\\d+\\s*[sS秒]\\s*$",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "close_ad"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "pinduoduo",
+      "name": "拼多多",
+      "enabled": true,
+      "priority": 104,
+      "packages": [
+        "com.xunmeng.pinduoduo"
+      ],
+      "activities": [],
+      "minDwellMs": 1800,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "^\\s*跳过\\s*\\d+\\s*[sS秒]\\s*$",
+            "关闭广告",
+            "跳过广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "关闭广告"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "close"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "meituan",
+      "name": "美团",
+      "enabled": true,
+      "priority": 104,
+      "packages": [
+        "com.sankuai.meituan"
+      ],
+      "activities": [],
+      "minDwellMs": 1600,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "跳过\\s*\\d+\\s*[sS秒]",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "btn_skip"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "eleme",
+      "name": "饿了么",
+      "enabled": true,
+      "priority": 102,
+      "packages": [
+        "me.ele"
+      ],
+      "activities": [],
+      "minDwellMs": 1600,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "跳过\\s*\\d+\\s*[sS秒]",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "close_ad"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "ctrip",
+      "name": "携程旅行",
+      "enabled": true,
+      "priority": 102,
+      "packages": [
+        "ctrip.android.view"
+      ],
+      "activities": [],
+      "minDwellMs": 1600,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "跳过\\s*\\d+\\s*[sS秒]",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "btn_skip"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "fanqie-novel",
+      "name": "番茄小说",
+      "enabled": true,
+      "priority": 104,
+      "packages": [
+        "com.dragon.read"
+      ],
+      "activities": [],
+      "minDwellMs": 1600,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "跳过\\s*\\d+\\s*[sS秒]",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "close"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT",
+            "BOTTOM_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "qidian",
+      "name": "起点读书",
+      "enabled": true,
+      "priority": 102,
+      "packages": [
+        "com.qidian.QDReader"
+      ],
+      "activities": [],
+      "minDwellMs": 1600,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "跳过\\s*\\d+\\s*[sS秒]",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "btn_skip"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "qq-browser",
+      "name": "QQ浏览器",
+      "enabled": true,
+      "priority": 102,
+      "packages": [
+        "com.tencent.mtt"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "跳过\\s*\\d+\\s*[sS秒]",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "close_ad"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "uc-browser",
+      "name": "UC浏览器",
+      "enabled": true,
+      "priority": 102,
+      "packages": [
+        "com.UCMobile"
+      ],
+      "activities": [],
+      "minDwellMs": 1500,
+      "maxClicks": 2,
+      "generic": false,
+      "selectors": [
+        {
+          "id": "skip-text",
+          "textPatterns": [
+            "跳过\\s*\\d+\\s*[sS秒]",
+            "跳过广告",
+            "关闭广告"
+          ],
+          "descPatterns": [
+            "跳过",
+            "skip"
+          ],
+          "resourceIdPatterns": [
+            "skip",
+            "btn_skip"
+          ],
+          "classPatterns": [],
+          "regions": [
+            "TOP_RIGHT"
+          ],
+          "maxWidthRatio": 0.45,
+          "maxHeightRatio": 0.22,
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "generic",
+      "name": "通用回退规则（严格模式）",
+      "enabled": true,
+      "priority": 1,
+      "packages": [
+        "*"
+      ],
+      "activities": [],
+      "minDwellMs": 2200,
+      "maxClicks": 1,
+      "generic": true,
+      "selectors": [
+        {
+          "id": "generic-skip-text",
+          "textPatterns": [
+            "^\\s*跳过(\\s*\\d+\\s*[sS秒])?\\s*$",
+            "^\\s*跳过广告\\s*$",
+            "^\\s*关闭广告\\s*$",
+            "^\\s*[sS]kip\\s*(ad|ads)?\\s*\\d*\\s*$",
+            "\\d+\\s*[sS秒]\\s*后跳过"
+          ],
+          "descPatterns": [
+            "跳过广告",
+            "关闭广告",
+            "skip ad"
+          ],
+          "resourceIdPatterns": [
+            "btn_skip",
+            "skip_ad",
+            "close_ad",
+            "ad_close"
+          ],
+          "classPatterns": [
+            "android.widget.TextView",
+            "android.widget.Button",
+            "android.widget.ImageView"
+          ],
+          "regions": [
+            "TOP_RIGHT",
+            "BOTTOM_RIGHT"
+          ],
+          "maxWidthRatio": 0.4,
+          "maxHeightRatio": 0.2,
+          "score": 60
+        }
+      ]
+    }
+  ]
+}

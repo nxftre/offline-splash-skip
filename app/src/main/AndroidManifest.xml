@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 仅查询有启动入口的应用，用于生成本地应用规则，不读取或上传应用清单。 -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!--
+      重要：本应用有意不声明任何 <uses-permission>。
+      无障碍服务绑定权限由系统在用户手动开启时授予，不需要应用申请网络权限。
+      本应用不使用 INTERNET / ACCESS_NETWORK_STATE / ACCESS_WIFI_STATE / READ_EXTERNAL_STORAGE。
+    -->
+
+    <application
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <service
+            android:name=".service.AdSkipAccessibilityService"
+            android:exported="false"
+            android:label="@string/service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 导出仅用于 adb 自检：adb shell am start -n com.offlineadskip.app/.DemoSplashActivity -->
+        <activity
+            android:name=".DemoSplashActivity"
+            android:exported="true" />
+    </application>
+
+</manifest>
